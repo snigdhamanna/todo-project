@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+</head>
+<body>
+    <h1>My Tasks</h1>
+    <a href="{% url 'task_add' %}">+ Add new task</a>
+
+    <ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.done %}<s>{% endif %}
+            <a href="{% url 'task_detail' task.id %}">{{ task.title }}</a>
+            {% if task.done %}</s>{% endif %}
+            — <a href="{% url 'task_edit' task.id %}">Edit</a>
+            <a href="{% url 'task_delete' task.id %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No tasks yet. Add one!</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

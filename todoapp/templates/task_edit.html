@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+    <h1>Edit task</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" value="{{ task.title }}" required>
+        <label>
+            <input type="checkbox" name="done" {% if task.done %}checked{% endif %}>
+            Mark as done
+        </label>
+        <button type="submit">Save changes</button>
+    </form>
+    <a href="{% url 'task_list' %}">← Back</a>
+</body>
+</html>
