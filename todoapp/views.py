@@ -50,7 +50,7 @@ def task_delete(request, id):
     task.delete()
     return redirect('task_list')
 
-
+# Learning Git
 def signup(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
