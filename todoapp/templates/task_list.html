@@ -7,6 +7,8 @@
     <h1>My Tasks</h1>
     <a href="{% url 'task_add' %}">+ Add new task</a>
 
+    <h2> This is the task of {{request.user.username}}</h2>
+
     <ul>
     {% for task in tasks %}
         <li>
